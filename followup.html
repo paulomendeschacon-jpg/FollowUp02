@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FollowUp – Seguidores, curtidas e views para Instagram e TikTok</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F6FB;--surface:#FFFFFF;--ink:#10204A;--muted:#55627F;--line:#DCE3F0;
+  --brand:#2F5BFF;--brand-ink:#FFFFFF;--hot:#FF3D81;--ok:#0E8F6E;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;--bg:#0C1226;--surface:#151D38;--ink:#EAF0FF;--muted:#9AA8C9;--line:#26325A;--brand:#6B8BFF;--brand-ink:#0C1226;--hot:#FF6EA1;--ok:#3DD6A9}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0C1226;--surface:#151D38;--ink:#EAF0FF;--muted:#9AA8C9;--line:#26325A;--brand:#6B8BFF;--brand-ink:#0C1226;--hot:#FF6EA1;--ok:#3DD6A9}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,7vw,4rem);font-weight:800}
+h2{font-size:clamp(1.6rem,4.5vw,2.4rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:800 1.25rem "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--hot)}
+nav a{margin-left:18px;text-decoration:none;font-weight:500;color:var(--muted);font-size:.95rem}
+nav a:hover{color:var(--ink)}
+@media(max-width:620px){nav a.hide-sm{display:none}}
+.btn{display:inline-block;border:0;border-radius:12px;padding:14px 22px;font:700 1rem "DM Sans",sans-serif;background:var(--brand);color:var(--brand-ink);cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn.full{width:100%}
+.hero{padding-top:40px}
+.hero-grid{display:grid;gap:32px;grid-template-columns:1fr}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:center}}
+.lead{color:var(--muted);font-size:1.1rem;margin:18px 0 24px;max-width:46ch}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--muted);font-size:.92rem}
+.trust span::before{content:"✓ ";color:var(--ok);font-weight:700}
+/* order card */
+.order{background:var(--surface);border:2px solid var(--ink);border-radius:20px;padding:22px;box-shadow:8px 8px 0 var(--hot)}
+.order h2{font-size:1.4rem;margin-bottom:14px}
+.seg{display:grid;grid-auto-flow:column;gap:6px;background:var(--bg);padding:5px;border-radius:12px;margin-bottom:14px}
+.seg button{border:0;border-radius:9px;padding:10px 6px;font:600 .95rem "DM Sans",sans-serif;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+label.f{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px}
+.input{width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+input[type=range]{width:100%;accent-color:var(--brand)}
+.qty{display:flex;justify-content:space-between;align-items:baseline}
+.qty output{font:800 1.8rem "Bricolage Grotesque",sans-serif}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 14px;padding-top:14px;border-top:1px dashed var(--line)}
+.total strong{font:800 2rem "Bricolage Grotesque",sans-serif}
+.note{font-size:.82rem;color:var(--muted);margin-top:10px}
+.msg{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg);border-left:4px solid var(--ok);font-size:.92rem}
+.msg.err{border-color:var(--hot)}
+.msg.show{display:block}
+/* packs */
+.sec-head{margin-bottom:28px;max-width:60ch}
+.sec-head p{color:var(--muted);margin-top:10px}
+.packs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.pack{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.pack.best{border:2px solid var(--brand);border-radius:16px 16px 16px 4px}
+.pack .big{font:800 2.4rem "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.pack .price{font-weight:700}
+.pack ul{margin:4px 0 8px;padding-left:18px;color:var(--muted);font-size:.95rem}
+.tag{align-self:flex-start;background:var(--hot);color:#fff;font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:99px}
+.pack .btn{margin-top:auto}
+/* steps */
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));counter-reset:s}
+.step{padding:6px 0 0 56px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 1.2rem "Bricolage Grotesque",sans-serif}
+.step p{color:var(--muted);margin-top:4px}
+/* faq */
+details{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);margin-top:10px}
+footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:grid;gap:10px}
+[hidden]{display:none!important}
+.pix{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.qr{background:#fff;padding:12px;border-radius:12px;width:fit-content;margin:10px auto}
+.qr img,.qr canvas{display:block}
+textarea.input{resize:none;font:.78rem/1.3 monospace;word-break:break-all}
+.pix .btn{margin-top:10px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">Follow<b>Up</b></a>
+    <nav><a class="hide-sm" href="#pacotes">Pacotes</a><a class="hide-sm" href="#como">Como funciona</a><a href="#faq">Dúvidas</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Dê o primeiro empurrão no seu perfil.</h1>
+      <p class="lead">Seguidores, curtidas e visualizações para Instagram e TikTok. Escolha o pacote, informe seu @ e acompanhe a entrega começar em minutos.</p>
+      <a class="btn" href="#pedido">Montar meu pedido</a>
+      <div class="trust">
+        <span>Pagamento por Pix</span><span>Nunca pedimos sua senha</span><span>Reposição em 30 dias</span>
+      </div>
+    </div>
+
+    <div class="order" id="pedido">
+      <h2>Monte seu pedido</h2>
+      <div class="seg" role="group" aria-label="Rede social" id="netSeg">
+        <button type="button" data-net="instagram" aria-pressed="true">Instagram</button>
+        <button type="button" data-net="tiktok" aria-pressed="false">TikTok</button>
+      </div>
+      <div class="seg" role="group" aria-label="Serviço" id="svcSeg">
+        <button type="button" data-svc="seguidores" aria-pressed="true">Seguidores</button>
+        <button type="button" data-svc="curtidas" aria-pressed="false">Curtidas</button>
+        <button type="button" data-svc="views" aria-pressed="false">Views</button>
+      </div>
+
+      <label class="f" for="user" id="userLabel">Seu @ do Instagram</label>
+      <input class="input" id="user" placeholder="@seuperfil" autocomplete="off" autocapitalize="none" spellcheck="false">
+
+      <label class="f" for="range">Quantidade</label>
+      <div class="qty"><output id="qtyOut" for="range">1.000</output><span id="unit" class="note" style="margin:0">R$ 24,90 / mil</span></div>
+      <input type="range" id="range" min="100" max="10000" step="100" value="1000">
+
+      <div class="total"><span>Total</span><strong id="total">R$ 24,90</strong></div>
+      <button class="btn full" id="buy" type="button">Pagar com Pix</button>
+      <p class="note">Perfil precisa estar público. Você nunca informa senha.</p>
+      <div class="msg" id="msg" role="status"></div>
+      <div class="pix" id="pix" hidden>
+        <h3>Pague com Pix</h3>
+        <p class="note" id="pixSum"></p>
+        <div class="qr" id="qr"></div>
+        <label class="f" for="code">Pix copia e cola</label>
+        <textarea class="input" id="code" rows="4" readonly></textarea>
+        <button class="btn full" id="copy" type="button">Copiar código Pix</button>
+        <a class="btn full" id="wa" href="#" target="_blank" rel="noopener" hidden>Enviar comprovante no WhatsApp</a>
+        <p class="note">Depois de pagar, envie o comprovante para liberarmos o pedido.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pacotes">
+  <div class="wrap">
+    <div class="sec-head"><h2>Pacotes prontos</h2><p>Mais quantidade, menor preço por unidade. Valores de exemplo para Instagram; edite no código para o seu catálogo.</p></div>
+    <div class="packs">
+      <div class="pack"><h3>Começo</h3><div class="big">500</div><div class="price">R$ 14,90</div>
+        <ul><li>Seguidores com foto de perfil</li><li>Entrega em até 24 h</li></ul>
+        <button class="btn pick" data-q="500">Escolher</button></div>
+      <div class="pack best"><span class="tag">Mais pedido</span><h3>Crescimento</h3><div class="big">2.500</div><div class="price">R$ 54,90</div>
+        <ul><li>Entrega gradual, mais natural</li><li>Reposição por 30 dias</li></ul>
+        <button class="btn pick" data-q="2500">Escolher</button></div>
+      <div class="pack"><h3>Destaque</h3><div class="big">10.000</div><div class="price">R$ 189,00</div>
+        <ul><li>Prioridade na fila</li><li>Suporte direto no WhatsApp</li></ul>
+        <button class="btn pick" data-q="10000">Escolher</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <div class="sec-head"><h2>Como funciona</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Escolha</h3><p>Rede social, serviço e quantidade. O total aparece na hora.</p></div>
+      <div class="step"><h3>Pague</h3><p>Pix na hora, com QR Code ou copia e cola. Você só informa o @ do perfil.</p></div>
+      <div class="step"><h3>Receba</h3><p>A entrega começa em minutos e você acompanha o andamento pelo pedido.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2>Dúvidas frequentes</h2></div>
+    <details><summary>Preciso passar minha senha?</summary><p>Não. Pedimos apenas o @ do perfil. Desconfie de qualquer serviço que peça senha.</p></details>
+    <details><summary>Meu perfil precisa ser público?</summary><p>Sim, durante a entrega. Depois você pode voltar para privado.</p></details>
+    <details><summary>E se os seguidores caírem?</summary><p>Pacotes com garantia repõem quedas por 30 dias, sem custo extra.</p></details>
+    <details><summary>Existe risco para minha conta?</summary><p>Instagram e TikTok não permitem a compra de engajamento nos termos de uso. Por isso entregamos de forma gradual, mas o risco nunca é zero. Compre por sua conta e decisão.</p></details>
+    <details><summary>Quanto tempo leva?</summary><p>O início costuma ser em minutos. Pedidos grandes são distribuídos ao longo de até 24 horas.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong style="color:var(--ink)">FollowUp</strong>
+    <p>Não somos afiliados, patrocinados ou endossados pelo Instagram, Meta ou TikTok. Todas as marcas pertencem aos seus donos.</p>
+    <p>Contato: contato@seudominio.com.br · © 2026 FollowUp</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+  var prices={instagram:{seguidores:24.9,curtidas:9.9,views:4.9},tiktok:{seguidores:19.9,curtidas:7.9,views:2.9}};
+  var net='instagram',svc='seguidores';
+  var $=function(i){return document.getElementById(i)};
+  /* ===== CONFIGURAÇÃO DO PIX: preencha aqui ===== */
+  var PIX={
+    chave:'paulomendeschacon@gmail.com',            // CPF/CNPJ (só números), e-mail, celular (+5511999999999) ou chave aleatória
+    nome:'FOLLOWUP',     // nome do recebedor (até 25 caracteres)
+    cidade:'SAO PAULO',  // cidade do recebedor (até 15 caracteres)
+    whatsapp:''          // opcional, com DDI e DDD: 5511999999999
+  };
+  /* =============================================== */
+  function crc16(s){var c=0xFFFF;for(var i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(var j=0;j<8;j++){c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}}return c.toString(16).toUpperCase().padStart(4,'0')}
+  function fld(id,v){return id+('0'+v.length).slice(-2)+v}
+  function clean(s,n){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().slice(0,n)}
+  function payload(amt){
+    var gui=fld('00','br.gov.bcb.pix')+fld('01',PIX.chave);
+    var txid='FU'+Date.now().toString(36).toUpperCase().slice(-10);
+    var p=fld('00','01')+fld('01','11')+fld('26',gui)+fld('52','0000')+fld('53','986')+fld('54',amt)+fld('58','BR')+fld('59',clean(PIX.nome,25))+fld('60',clean(PIX.cidade,15))+fld('62',fld('05',txid))+'6304';
+    return p+crc16(p);
+  }
+  function showPix(u){
+    var m=$('msg'),q=+range.value,amt=(prices[net][svc]*q/1000).toFixed(2);
+    if(!PIX.chave){m.className='msg show err';m.textContent='Chave Pix ainda não configurada. Preencha o bloco PIX no código da página.';return}
+    var code=payload(amt),txt=q.toLocaleString('pt-BR')+' '+svc+' ('+(net==='instagram'?'Instagram':'TikTok')+') para @'+u;
+    $('pix').hidden=false;
+    $('pixSum').textContent=txt+' · '+brl(+amt);
+    var qr=$('qr');qr.innerHTML='';
+    try{new QRCode(qr,{text:code,width:200,height:200,correctLevel:QRCode.CorrectLevel.M})}catch(e){}
+    $('code').value=code;
+    var wa=$('wa');
+    if(PIX.whatsapp){wa.hidden=false;wa.href='https://wa.me/'+PIX.whatsapp+'?text='+encodeURIComponent('Oi! Paguei o Pix do pedido: '+txt+' – '+brl(+amt))}else{wa.hidden=true}
+    $('pix').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  $('copy').addEventListener('click',function(){
+    var t=$('code'),b=this;
+    function done(){b.textContent='Código copiado';setTimeout(function(){b.textContent='Copiar código Pix'},2000)}
+    t.select();
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){try{document.execCommand('copy');done()}catch(e){}})}
+    else{try{document.execCommand('copy');done()}catch(e){}}
+  });
+  var range=$('range');
+  function brl(v){return 'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+  function render(){
+    var q=+range.value,unit=prices[net][svc];
+    $('pix').hidden=true;
+    $('qtyOut').textContent=q.toLocaleString('pt-BR');
+    $('unit').textContent=brl(unit)+' / mil';
+    $('total').textContent=brl(unit*q/1000);
+    $('userLabel').textContent='Seu @ do '+(net==='instagram'?'Instagram':'TikTok');
+  }
+  function bind(id,attr,set){
+    $(id).addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      Array.prototype.forEach.call($(id).children,function(c){c.setAttribute('aria-pressed',c===b)});
+      set(b.getAttribute(attr));render();
+    });
+  }
+  bind('netSeg','data-net',function(v){net=v});
+  bind('svcSeg','data-svc',function(v){svc=v});
+  range.addEventListener('input',render);
+  Array.prototype.forEach.call(document.querySelectorAll('.pick'),function(b){
+    b.addEventListener('click',function(){
+      range.value=b.getAttribute('data-q');render();
+      $('pedido').scrollIntoView({behavior:'smooth',block:'center'});
+    });
+  });
+  $('buy').addEventListener('click',function(){
+    var m=$('msg'),u=$('user').value.trim().replace(/^@/,'');
+    m.className='msg show';
+    if(!/^[A-Za-z0-9._]{2,30}$/.test(u)){
+      m.className='msg show err';
+      m.textContent='Informe um @ válido, sem espaços. Exemplo: @seuperfil';return;
+    }
+    m.className='msg';showPix(u);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
